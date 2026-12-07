@@ -33,18 +33,29 @@ const musics = [
   },
 ];
 
-function bandAndSongsName(x) {
-  for (let i = 0; i < 5; i++) {
-    fisy.writeFile(
-      `${musics[x].bandName} - ${musics[x].songs[i]}.mp3`,
-      "musik dimainkan",
-      function (error) {
-        console.log("Ada kesalahan");
-      },
-    );
-  }
+function bandAndSongsName() {
+  musics.forEach((element) => {
+    const artistName = element.bandName;
+    element.songs.forEach((item) => {
+      fisy.writeFile(
+        `${artistName} - ${item}.mp3`,
+        "Musik dimainkan!",
+        function (err) {
+          console.log(err);
+        },
+      );
+    });
+  });
+
+  //   for (let i = 0; i < 5; i++) {
+  //     fisy.writeFile(
+  //       `${musics[x].bandName} - ${musics[x].songs[i]}.mp3`,
+  //       "musik dimainkan",
+  //       function (error) {
+  //         console.log("Ada kesalahan!");
+  //       },
+  //     );
+  //   }
 }
 
-bandAndSongsName(0);
-bandAndSongsName(1);
-bandAndSongsName(2);
+bandAndSongsName();
