@@ -1,12 +1,17 @@
 {
-  "name": "node1",
+  "name": "node2",
   "version": "1.0.0",
-  "description": "",
+  "description": "Mengubah format tanggal",
   "license": "ISC",
   "author": "Wahyu Diko Alfandy",
-  "type": "commonjs",
+  "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "moment": "^2.31.0"
   }
 }
